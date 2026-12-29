@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>چالش توان‌های گویا و عبارت‌های جبری — استاد شهرام مرادی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* 2. RTL Persian font priority */
+      --font-headline: 'Vazirmatn', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Vazirmatn', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* 3. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #8f5b00;
+      --warning-bg: #fcf1d6;
+      --error-bg: #fdecec;
+      --secondary-bg: #e6eff2;
+      --focus: #1f4e5f;
+
+      /* Type scale for Focused Tool */
+      --display-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.05rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1.025rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KaTeX RTL safety */
+    .katex {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.08em;
+    }
+    .katex-display {
+      direction: ltr;
+      unicode-bidi: isolate;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: var(--space-xs);
+    }
+
+    /* Briefing Dossier Header */
+    .site-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .author-badge {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .header-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Locked Student & Live Telemetry Strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .status-chip--locked {
+      background-color: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .status-chip--timer {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+    .status-chip--warn {
+      background-color: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* Cards & Containers */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Registration Grid */
+    .reg-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:hover {
+      border-color: var(--on-surface-variant);
+    }
+    .text-input:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--focus);
+    }
+
+    .rules-list {
+      margin: var(--space-sm) 0 0 0;
+      padding: 0 var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+    }
+    .rules-list li {
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-accent {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--primary);
+    }
+    .btn-danger-outline {
+      background-color: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--error-bg);
+    }
+
+    /* Inline Alerts */
+    .inline-alert {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-alert--error {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-right: 4px solid var(--error);
+    }
+    .inline-alert--warn {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border-right: 4px solid var(--warning);
+    }
+    .inline-alert--info {
+      background-color: var(--secondary-bg);
+      color: var(--secondary);
+      border-right: 4px solid var(--secondary);
+    }
+
+    /* Exam Workspace Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Anti-cheat protection on exam question area */
+    .exam-protected {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .q-index-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--primary);
+    }
+    .q-num-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding-inline: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--badge-radius);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .topic-tag {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .question-stem {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Strictly Vertical (Columnar) Options */
+    .options-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-btn:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .option-btn.is-selected {
+      background-color: var(--secondary-bg);
+      border-color: var(--secondary);
+      box-shadow: inset 4px 0 0 var(--secondary);
+      font-weight: 600;
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: 1px solid var(--outline-variant);
+    }
+    .option-btn.is-selected .option-letter {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .option-content {
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .question-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .nav-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Question Navigator Sidebar */
+    .navigator-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-pill {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-pill:hover {
+      background-color: var(--surface-container-high);
+    }
+    .q-pill:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .q-pill.is-answered {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .q-pill.is-current {
+      box-shadow: 0 0 0 2px var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 800;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+    }
+    .legend-dot--answered {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .legend-dot--current {
+      border: 2px solid var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .submit-box {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    /* Report Card (کارنامه تحلیلی) */
+    .report-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-card--highlight {
+      border-top: 4px solid var(--primary-container);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.95rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .kpi-value--positive { color: var(--positive); }
+    .kpi-value--error { color: var(--error); }
+    .kpi-value--secondary { color: var(--secondary); }
+    .kpi-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+
+    .sw-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sw-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sw-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-weight: 700;
+    }
+    .sw-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .sw-badge--strong {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .sw-badge--mid {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+    .sw-badge--weak {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+    .sw-advice {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Post-exam Review List */
+    .review-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-item {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-item--correct { border-right: 4px solid var(--positive); }
+    .review-item--wrong { border-right: 4px solid var(--error); }
+    .review-item--blank { border-right: 4px solid var(--outline-variant); }
+
+    .review-answers-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .review-opt {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .review-opt--correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .review-opt--wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    .report-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+    }
+
+    @media (max-width: 860px) {
+      .reg-layout,
+      .exam-layout,
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .q-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: var(--surface-container-low); }
+      .page-grid { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">چالش علمی ریاضی</span>
+          <span class="author-badge">طراحی و تالیف: استاد شهرام مرادی</span>
+        </div>
+        <span class="dossier-meta">جلسه دوم · توان‌های گویا و عبارت‌های جبری · ۲۰ سوال تستی با نمره منفی</span>
+      </div>
+
+      <div class="header-main">
+        <div>
+          <h1 class="title">آزمون جامع توان‌های گویا و عبارت‌های جبری</h1>
+          <p class="standfirst">ارزیابی تک‌مرحله‌ای استاندارد با قفل هویت، سنجش زمان پاسخگویی و صدور کارنامه تحلیلی</p>
+        </div>
+        <div id="header-status-strip" class="status-strip hidden">
+          <span id="locked-name-chip" class="status-chip status-chip--locked">
+            <i data-lucide="lock" aria-hidden="true" width="16" height="16"></i>
+            <span id="locked-name-text">نام دانش‌آموز</span>
+          </span>
+          <span id="timer-chip" class="status-chip status-chip--timer">
+            <i data-lucide="clock" aria-hidden="true" width="16" height="16"></i>
+            <bdi dir="ltr" id="timer-display">00:00</bdi>
+          </span>
+          <span id="cheat-chip" class="status-chip hidden">
+            <i data-lucide="shield-alert" aria-hidden="true" width="16" height="16"></i>
+            <span id="cheat-count-text">خروج از صفحه: ۰</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PHASE 1: REGISTRATION & NAME LOCK -->
+    <section id="view-register" class="reg-layout">
+      <div class="figure-card">
+        <h2 class="section-title">ثبت‌نام دانش‌آموز و قفل نام</h2>
+        <p class="section-subtitle">پیش از شروع چالش، مشخصات خود را ثبت کنید. بلافاصله با آغاز آزمون، نام شما قفل می‌شود و امکان تغییر آن تا پایان آزمون وجود نخواهد داشت.</p>
+
+        <form id="register-form" class="form-stack" onsubmit="handleStartExam(event)" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="student-name">نام و نام خانوادگی دانش‌آموز (الزامی)</label>
+            <input
+              id="student-name"
+              name="studentName"
+              type="text"
+              class="text-input"
+              autocomplete="name"
+              required
+              minlength="3"
+              aria-describedby="name-hint"
+            >
+            <span id="name-hint" class="field-hint">مثال: علی رضایی — حداقل ۳ حرف فارسی وارد کنید.</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="student-code">کد دانش‌آموزی یا نام کلاس (اختیاری)</label>
+            <input
+              id="student-code"
+              name="studentCode"
+              type="text"
+              class="text-input"
+              aria-describedby="code-hint"
+            >
+            <span id="code-hint" class="field-hint">برای درج در کارنامه تحلیلی نهایی (مثال: دهم تجربی - کد ۱۰۴).</span>
+          </div>
+
+          <div id="register-error" class="inline-alert inline-alert--error hidden" role="alert"></div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="lock" aria-hidden="true" width="18" height="18"></i>
+              <span>ثبت‌نام، قفل نام و شروع چالش ۲۰ سوالی</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="aside-box">
+        <h3 class="section-title">ضوابط و ساختار ضدتقلب آزمون</h3>
+        <ul class="rules-list">
+          <li><strong>تعداد و ساختار:</strong> ۲۰ سوال تستی چهارگزینه‌ای ستونی برگرفته از مفاهیم، نکات و کار در کلاس‌های جلسه دوم.</li>
+          <li><strong>قانون نمره منفی:</strong> هر پاسخ درست <bdi dir="ltr">+3</bdi> امتیاز، هر پاسخ غلط <bdi dir="ltr">-1</bdi> امتیاز و سوال نزده <bdi dir="ltr">0</bdi> امتیاز دارد.</li>
+          <li><strong>فرمول درصد:</strong> <span class="math-ltr">$\text{درصد} = \frac{3C - W}{60} \times 100$</span></li>
+          <li><strong>قفل هویت و پیشرفت:</strong> نام و زمان شروع شما قفل و ذخیره می‌شود تا با تازه‌سازی صفحه قابل تغییر نباشد.</li>
+          <li><strong>پایش تقلب:</strong> کپی کردن متن سوالات غیرفعال است و تعداد دفعات خروج از پنجره آزمون در کارنامه ثبت می‌شود.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- PHASE 2: EXAM CHALLENGE -->
+    <section id="view-exam" class="exam-layout hidden">
+      <div class="figure-card exam-protected" id="exam-question-card">
+        <div class="question-header">
+          <div class="q-index-badge">
+            <span class="q-num-box" id="q-number-badge">1</span>
+            <span id="q-counter-label">سوال ۱ از ۲۰</span>
+          </div>
+          <span class="topic-tag" id="q-topic-tag">مبحث</span>
+        </div>
+
+        <div id="anti-cheat-banner" class="inline-alert inline-alert--warn hidden" role="status"></div>
+
+        <div id="q-stem" class="question-stem"></div>
+
+        <div id="q-options" class="options-column" role="radiogroup" aria-labelledby="q-stem"></div>
+
+        <div class="question-actions">
+          <div class="nav-btn-group">
+            <button type="button" id="btn-prev" class="btn btn-secondary" onclick="goPrevQuestion()">
+              <i data-lucide="arrow-right" aria-hidden="true" width="17" height="17"></i>
+              <span>سوال قبلی</span>
+            </button>
+            <button type="button" id="btn-next" class="btn btn-primary" onclick="goNextQuestion()">
+              <span>سوال بعدی</span>
+              <i data-lucide="arrow-left" aria-hidden="true" width="17" height="17"></i>
+            </button>
+          </div>
+          <button type="button" id="btn-clear" class="btn btn-secondary" onclick="clearCurrentAnswer()">
+            <span>پاک کردن گزینه (نزده)</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="figure-card navigator-panel">
+        <div>
+          <div class="progress-summary">
+            <span>پیشرفت پاسخگویی</span>
+            <span id="answered-count-label">۰ از ۲۰ پاسخ داده شده</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label" style="margin-bottom: var(--space-xs);">کلید دسترسی سریع به سوالات</div>
+          <div id="q-grid" class="q-grid"></div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot legend-dot--current"></span> سوال فعلی</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--answered"></span> پاسخ‌داده</span>
+          <span class="legend-item"><span class="legend-dot"></span> نزده</span>
+        </div>
+
+        <div class="submit-box">
+          <div id="submit-confirm-msg" class="inline-alert inline-alert--info hidden"></div>
+          <button type="button" id="btn-finish-exam" class="btn btn-accent" onclick="handleFinishExam(this)">
+            <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+            <span>پایان آزمون و صدور کارنامه</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PHASE 3: ANALYTICAL REPORT CARD -->
+    <section id="view-report" class="report-stack hidden">
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">کارنامه رسمی و قفل‌شده</span>
+            <span class="author-badge" id="report-student-identity">دانش‌آموز: —</span>
+          </div>
+          <span class="dossier-meta" id="report-timestamp-meta">تاریخ صدور: —</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-card--highlight">
+            <span class="kpi-label">درصد نهایی (با نمره منفی)</span>
+            <span class="kpi-value kpi-value--secondary" id="kpi-percent"><bdi dir="ltr">0%</bdi></span>
+            <span class="kpi-sub" id="kpi-raw-score">امتیاز خام: ۰ از ۶۰</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">پاسخ‌های درست</span>
+            <span class="kpi-value kpi-value--positive" id="kpi-correct">۰</span>
+            <span class="kpi-sub">هر سوال <bdi dir="ltr">+3</bdi> امتیاز</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">پاسخ‌های غلط</span>
+            <span class="kpi-value kpi-value--error" id="kpi-wrong">۰</span>
+            <span class="kpi-sub">هر سوال <bdi dir="ltr">-1</bdi> امتیاز منفی</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">سوالات نزده</span>
+            <span class="kpi-value" id="kpi-blank">۰</span>
+            <span class="kpi-sub">بدون تاثیر منفی</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">مدت زمان پاسخگویی</span>
+            <span class="kpi-value" id="kpi-duration"><bdi dir="ltr">00:00</bdi></span>
+            <span class="kpi-sub" id="kpi-integrity-sub">وضعیت امنیت: سالم</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytical Diagnosis: Strengths & Weaknesses + Chart -->
+      <div class="analysis-grid">
+        <div class="figure-card">
+          <h2 class="section-title">تحلیل نقاط قوت و ضعف به تفکیک مبحث</h2>
+          <p class="section-subtitle">ارزیابی تسلط شما بر پنج محور اصلی جزوه جلسه دوم بر اساس عملکرد خالص در هر مبحث.</p>
+          <div id="sw-list" class="sw-list"></div>
+        </div>
+
+        <div class="figure-card">
+          <h2 class="section-title">نمودار درصد عملکرد در مباحث</h2>
+          <p class="section-subtitle">مقایسه بصری درصد خالص کسب‌شده در هر بخش از آزمون.</p>
+          <div class="chart-box">
+            <canvas id="topic-chart" aria-label="نمودار درصد عملکرد مباحث"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Step-by-Step Review -->
+      <div class="figure-card">
+        <div class="review-toolbar">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 0;">پاسخ‌نامه تشریحی و بررسی سوال به سوال</h2>
+            <p class="section-subtitle" style="margin: var(--space-xs) 0 0 0;">تمامی راه‌حل‌ها بر اساس روابط و نکات جزوه جلسه دوم راستی‌آزمایی شده‌اند.</p>
+          </div>
+          <div class="filter-row no-print" role="group" aria-label="فیلتر سوالات">
+            <button type="button" class="filter-chip is-active" onclick="setReviewFilter('all', this)">همه (۲۰)</button>
+            <button type="button" class="filter-chip" onclick="setReviewFilter('correct', this)">درست</button>
+            <button type="button" class="filter-chip" onclick="setReviewFilter('wrong', this)">غلط</button>
+            <button type="button" class="filter-chip" onclick="setReviewFilter('blank', this)">نزده</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="review-list"></div>
+
+        <div class="report-footer-actions no-print">
+          <div class="nav-btn-group">
+            <button type="button" class="btn btn-primary" onclick="exportReportCSV()">
+              <i data-lucide="download" aria-hidden="true" width="17" height="17"></i>
+              <span>دریافت فایل کارنامه (CSV)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">
+              <i data-lucide="printer" aria-hidden="true" width="17" height="17"></i>
+              <span>چاپ کارنامه</span>
+            </button>
+          </div>
+          <button type="button" id="btn-reset-exam" class="btn btn-danger-outline" onclick="handleResetExam(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="17" height="17"></i>
+            <span>آزمون مجدد (ثبت نوبت جدید)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TOPICS = [
+      { id: `roots`, title: `ریشه‌ها، قدرمطلق و با معنی بودن رادیکال`, adviceWeak: `تعریف ریشه زوج و فرد، شرط با معنی بودن رادیکال زوج و تبدیل $\\sqrt[n]{a^n} = |a|$ برای $n$ زوج را مرور کنید.` },
+      { id: `exponents`, title: `قوانین توان‌های گویا و منفی`, adviceWeak: `روابط $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$، $a^{-r} = \\frac{1}{a^r}$ و قوانین ضرب و تقسیم پایه‌های مساوی را تمرین کنید.` },
+      { id: `radicals`, title: `ضرب، تقسیم و هم‌فرجه‌سازی رادیکال‌ها`, adviceWeak: `وارد کردن عامل به زیر رادیکال ($a\\sqrt[n]{b} = \\sqrt[n]{a^n b}$)، رادیکال تودرتو و هم‌فرجه کردن را مرور کنید.` },
+      { id: `compare_approx`, title: `مقایسه توان‌ها و ریشه تقریبی`, adviceWeak: `رفتار توان و ریشه نسبت به عدد $1$ و فرمول تقریب $\\sqrt[n]{a^n \\pm h} \\approx a \\pm \\frac{h}{n a^{n-1}}$ را دوباره حل کنید.` },
+      { id: `compound`, title: `تبدیل رادیکال مرکب و عبارت‌های جبری`, adviceWeak: `روش مربع کامل و فرمول $C = \\sqrt{A^2 - B}$ برای ساده‌سازی $\\sqrt{A \\pm \\sqrt{B}}$ و اتحاد مزدوج را تمرین کنید.` }
+    ];
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        topicId: `roots`,
+        stem: `حاصل عبارت $\\sqrt{(2 - \\sqrt{5})^2} + \\sqrt[3]{(-3)^3}$ کدام است؟`,
+        options: [
+          `$\\sqrt{5} - 1$`,
+          `$\\sqrt{5} - 5$`,
+          `$5 - \\sqrt{5}$`,
+          `$-1 - \\sqrt{5}$`
+        ],
+        correctIndex: 1,
+        solution: `چون فرجه اول زوج است داریم $\\sqrt{(2 - \\sqrt{5})^2} = |2 - \\sqrt{5}| = \\sqrt{5} - 2$ (زیرا $\\sqrt{5} > 2$). برای فرجه فرد $\\sqrt[3]{(-3)^3} = -3$. بنابراین حاصل برابر $(\\sqrt{5} - 2) - 3 = \\sqrt{5} - 5$ است.`
+      },
+      {
+        id: 2,
+        topicId: `roots`,
+        stem: `با توجه به تعاریف و قراردادهای جلسه دوم، کدام عبارت <strong>نادرست</strong> است؟`,
+        options: [
+          `هر عدد مثبت دارای دو ریشه دوم قرینه یکدیگر است که با $\\pm\\sqrt{b}$ نمایش می‌دهیم.`,
+          `هر عدد حقیقی فقط یک ریشه سوم دارد که هم‌علامت با خود عدد است.`,
+          `اگر $n$ یک عدد طبیعی فرد باشد، برای هر عدد حقیقی داریم $\\sqrt[n]{-a} = -\\sqrt[n]{a}$.`,
+          `حاصل $(\\sqrt[4]{-2})^4$ برابر با $-2$ است.`
+        ],
+        correctIndex: 3,
+        solution: `رابطه $(\\sqrt[n]{a})^n = a$ تنها زمانی برقرار است که رادیکال با معنی باشد. در $\\sqrt[4]{-2}$ فرجه زوج و عبارت زیر رادیکال منفی است؛ پس رادیکال بی‌معنی است و گزینه ۴ نادرست است.`
+      },
+      {
+        id: 3,
+        topicId: `roots`,
+        stem: `اگر $x < 0$ باشد، حاصل ساده‌شده عبارت $\\sqrt{9x^2} - \\sqrt[3]{-8x^3} + \\sqrt[4]{x^4}$ کدام است؟`,
+        options: [
+          `$0$`,
+          `$2x$`,
+          `$-2x$`,
+          `$-6x$`
+        ],
+        correctIndex: 2,
+        solution: `داریم $\\sqrt{9x^2} = |3x| = -3x$ و $\\sqrt[4]{x^4} = |x| = -x$ (چون $x < 0$). همچنین برای فرجه فرد $\\sqrt[3]{-8x^3} = -2x$. در نتیجه $(-3x) - (-2x) + (-x) = -2x$.`
+      },
+      {
+        id: 4,
+        topicId: `roots`,
+        stem: `اگر ریشه دوم مثبت عدد $a$ برابر با $5$ و ریشه سوم عدد $b$ برابر با $-2$ باشد، مقدار $a + b$ کدام است؟`,
+        options: [
+          `$17$`,
+          `$33$`,
+          `$21$`,
+          `$-17$`
+        ],
+        correctIndex: 0,
+        solution: `از $+\\sqrt{a} = 5$ نتیجه می‌شود $a = 25$ و از $\\sqrt[3]{b} = -2$ نتیجه می‌شود $b = (-2)^3 = -8$. بنابراین $a + b = 25 + (-8) = 17$.`
+      },
+      {
+        id: 5,
+        topicId: `exponents`,
+        stem: `حاصل عبارت $\\left(\\frac{8}{27}\\right)^{-\\frac{2}{3}} \\times \\left(\\frac{16}{81}\\right)^{\\frac{1}{4}}$ کدام است؟`,
+        options: [
+          `$\\frac{2}{3}$`,
+          `$\\frac{3}{2}$`,
+          `$\\frac{9}{4}$`,
+          `$\\frac{4}{9}$`
+        ],
+        correctIndex: 1,
+        solution: `توان منفی پایه را معکوس می‌کند: $\\left(\\frac{27}{8}\\right)^{\\frac{2}{3}} = \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$. همچنین $\\left(\\frac{16}{81}\\right)^{\\frac{1}{4}} = \\frac{2}{3}$. حاصل ضرب برابر $\\frac{9}{4} \\times \\frac{2}{3} = \\frac{3}{2}$ است.`
+      },
+      {
+        id: 6,
+        topicId: `exponents`,
+        stem: `برای $a > 0$، حاصل عبارت $\\frac{a^{\\frac{1}{2}} \\times a^{-\\frac{1}{3}}}{a^{-\\frac{5}{6}}}$ برابر است با:`,
+        options: [
+          `$a^{\\frac{1}{3}}$`,
+          `$a^{-1}$`,
+          `$a$`,
+          `$a^{\\frac{5}{6}}$`
+        ],
+        correctIndex: 2,
+        solution: `با جمع و تفریق توان‌ها در پایه‌های مساوی: $\\frac{1}{2} - \\frac{1}{3} - \\left(-\\frac{5}{6}\\right) = \\frac{3 - 2 + 5}{6} = \\frac{6}{6} = 1$. پس حاصل برابر $a^1 = a$ است.`
+      },
+      {
+        id: 7,
+        topicId: `exponents`,
+        stem: `اگر $(2x - 1)^{\\frac{3}{2}} = 27$ و $2x - 1 > 0$ باشد، مقدار $x$ کدام است؟`,
+        options: [
+          `$4$`,
+          `$5$`,
+          `$14$`,
+          `$\\frac{9}{2}$`
+        ],
+        correctIndex: 1,
+        solution: `دو طرف را به توان $\\frac{2}{3}$ می‌رسانیم: $2x - 1 = 27^{\\frac{2}{3}} = (3^3)^{\\frac{2}{3}} = 3^2 = 9$. پس $2x = 10$ و در نتیجه $x = 5$.`
+      },
+      {
+        id: 8,
+        topicId: `exponents`,
+        stem: `حاصل عبارت $16^{0.75} + 8^{-\\frac{1}{3}} - 25^{0.5}$ کدام است؟`,
+        options: [
+          `$\\frac{5}{2}$`,
+          `$\\frac{7}{2}$`,
+          `$\\frac{9}{2}$`,
+          `$4$`
+        ],
+        correctIndex: 1,
+        solution: `داریم $16^{\\frac{3}{4}} = (2^4)^{\\frac{3}{4}} = 8$، همچنین $8^{-\\frac{1}{3}} = \\frac{1}{2}$ و $25^{\\frac{1}{2}} = 5$. بنابراین $8 + \\frac{1}{2} - 5 = \\frac{7}{2}$.`
+      },
+      {
+        id: 9,
+        topicId: `radicals`,
+        stem: `برای $a > 0$، عبارت $\\sqrt{a \\sqrt[3]{a^2}}$ به کدام صورت ساده می‌شود؟`,
+        options: [
+          `$\\sqrt[6]{a^3}$`,
+          `$\\sqrt[5]{a^6}$`,
+          `$\\sqrt[6]{a^5}$`,
+          `$\\sqrt[3]{a^4}$`
+        ],
+        correctIndex: 2,
+        solution: `ابتدا $a$ را به زیر رادیکال با فرجه ۳ می‌بریم: $a\\sqrt[3]{a^2} = \\sqrt[3]{a^3 \\cdot a^2} = \\sqrt[3]{a^5}$. سپس با قاعده رادیکال تودرتو داریم $\\sqrt{\\sqrt[3]{a^5}} = \\sqrt[6]{a^5}$.`
+      },
+      {
+        id: 10,
+        topicId: `radicals`,
+        stem: `حاصل عبارت $\\sqrt[3]{\\sqrt{64}} + \\sqrt[4]{81}$ کدام است؟`,
+        options: [
+          `$5$`,
+          `$7$`,
+          `$11$`,
+          `$6$`
+        ],
+        correctIndex: 0,
+        solution: `داریم $\\sqrt[3]{\\sqrt{64}} = \\sqrt[6]{64} = \\sqrt[6]{2^6} = 2$ و $\\sqrt[4]{81} = \\sqrt[4]{3^4} = 3$. مجموع آن‌ها برابر $2 + 3 = 5$ است.`
+      },
+      {
+        id: 11,
+        topicId: `radicals`,
+        stem: `حاصل ضرب $\\sqrt{2} \\times \\sqrt[3]{4}$ برابر با کدام گزینه است؟`,
+        options: [
+          `$\\sqrt[5]{8}$`,
+          `$2\\sqrt[6]{2}$`,
+          `$2\\sqrt[3]{2}$`,
+          `$\\sqrt[6]{32}$`
+        ],
+        correctIndex: 1,
+        solution: `با هم‌فرجه کردن در فرجه ۶ داریم $\\sqrt{2} = \\sqrt[6]{2^3}$ و $\\sqrt[3]{4} = \\sqrt[6]{4^2} = \\sqrt[6]{2^4}$. حاصل ضرب برابر $\\sqrt[6]{2^7} = 2\\sqrt[6]{2}$ می‌شود.`
+      },
+      {
+        id: 12,
+        topicId: `radicals`,
+        stem: `حاصل عبارت $\\frac{\\sqrt[3]{-54}}{\\sqrt[3]{2}} + \\sqrt[5]{-32}$ کدام است؟`,
+        options: [
+          `$-1$`,
+          `$1$`,
+          `$-5$`,
+          `بی‌معنی است`
+        ],
+        correctIndex: 2,
+        solution: `برای فرجه‌های فرد داریم $\\frac{\\sqrt[3]{-54}}{\\sqrt[3]{2}} = \\sqrt[3]{-27} = -3$ و $\\sqrt[5]{-32} = -2$. در نتیجه حاصل برابر $-3 + (-2) = -5$ است.`
+      },
+      {
+        id: 13,
+        topicId: `compare_approx`,
+        stem: `اگر $0 < a < 1$ باشد، کدام نامساوی همواره برقرار است؟`,
+        options: [
+          `$\\sqrt[3]{a} < \\sqrt{a} < a < a^2$`,
+          `$a^2 < a < \\sqrt{a} < \\sqrt[3]{a}$`,
+          `$a < a^2 < \\sqrt[3]{a} < \\sqrt{a}$`,
+          `$a^2 < \\sqrt{a} < a < \\sqrt[3]{a}$`
+        ],
+        correctIndex: 1,
+        solution: `برای $0 < a < 1$، توان‌های متوالی از عدد $1$ دور (کوچک‌تر) می‌شوند و ریشه‌های متوالی به عدد $1$ نزدیک (بزرگ‌تر) می‌شوند؛ پس $a^2 < a < \\sqrt{a} < \\sqrt[3]{a}$.`
+      },
+      {
+        id: 14,
+        topicId: `compare_approx`,
+        stem: `ترتیب صحیح سه عدد $x = \\sqrt{3}$، $y = \\sqrt[3]{5}$ و $z = \\sqrt[6]{26}$ کدام است؟`,
+        options: [
+          `$x < y < z$`,
+          `$y < z < x$`,
+          `$z < y < x$`,
+          `$y < x < z$`
+        ],
+        correctIndex: 1,
+        solution: `همه را به فرجه ۶ می‌بریم: $x = \\sqrt[6]{3^3} = \\sqrt[6]{27}$، $y = \\sqrt[6]{5^2} = \\sqrt[6]{25}$ و $z = \\sqrt[6]{26}$. پس $y < z < x$.`
+      },
+      {
+        id: 15,
+        topicId: `compare_approx`,
+        stem: `بر اساس فرمول محاسبه ریشه تقریبی جزوه ($\\sqrt[n]{a^n \\pm h} \\approx a \\pm \\frac{h}{n \\cdot a^{n-1}}$)، مقدار تقریبی $\\sqrt[5]{35}$ (کار در کلاس ۱) کدام است؟`,
+        options: [
+          `$2.0375$`,
+          `$2.1875$`,
+          `$2.075$`,
+          `$2.0125$`
+        ],
+        correctIndex: 0,
+        solution: `می‌نویسیم $\\sqrt[5]{35} = \\sqrt[5]{2^5 + 3}$ پس $a=2, n=5, h=3$. طبق فرمول داریم $2 + \\frac{3}{5 \\times 2^4} = 2 + \\frac{3}{80} = 2.0375$.`
+      },
+      {
+        id: 16,
+        topicId: `compare_approx`,
+        stem: `با استفاده از فرمول تقریب ریشه، مقدار تقریبی $\\sqrt[3]{26}$ کدام است؟`,
+        options: [
+          `$\\frac{80}{27}$`,
+          `$\\frac{82}{27}$`,
+          `$\\frac{26}{9}$`,
+          `$\\frac{25}{9}$`
+        ],
+        correctIndex: 0,
+        solution: `داریم $\\sqrt[3]{26} = \\sqrt[3]{3^3 - 1}$ پس $a=3, n=3, h=1$. بنابراین $3 - \\frac{1}{3 \\times 3^2} = 3 - \\frac{1}{27} = \\frac{80}{27}$.`
+      },
+      {
+        id: 17,
+        topicId: `compound`,
+        stem: `حاصل ساده‌شده رادیکال مرکب $A = \\sqrt{2 + \\sqrt{3}}$ (کار در کلاس ۲) کدام است؟`,
+        options: [
+          `$\\frac{\\sqrt{6} + \\sqrt{2}}{2}$`,
+          `$\\frac{\\sqrt{6} - \\sqrt{2}}{2}$`,
+          `$\\sqrt{3} + 1$`,
+          `$\\frac{\\sqrt{3} + 1}{2}$`
+        ],
+        correctIndex: 0,
+        solution: `با فرمول رادیکال مرکب: $C = \\sqrt{2^2 - 3} = 1$. پس $A = \\sqrt{\\frac{2+1}{2}} + \\sqrt{\\frac{2-1}{2}} = \\frac{\\sqrt{3} + 1}{\\sqrt{2}} = \\frac{\\sqrt{6} + \\sqrt{2}}{2}$.`
+      },
+      {
+        id: 18,
+        topicId: `compound`,
+        stem: `حاصل ساده‌شده رادیکال مرکب $B = \\sqrt{7 - 4\\sqrt{3}}$ (کار در کلاس ۲) کدام است؟`,
+        options: [
+          `$\\sqrt{3} - 2$`,
+          `$2 - \\sqrt{3}$`,
+          `$2 + \\sqrt{3}$`,
+          `$4 - \\sqrt{3}$`
+        ],
+        correctIndex: 1,
+        solution: `زیر رادیکال به صورت مربع کامل درمی‌آید: $7 - 4\\sqrt{3} = (2 - \\sqrt{3})^2$. بنابراین $\\sqrt{(2 - \\sqrt{3})^2} = |2 - \\sqrt{3}| = 2 - \\sqrt{3}$.`
+      },
+      {
+        id: 19,
+        topicId: `compound`,
+        stem: `حاصل عبارت $\\sqrt{11 + 6\\sqrt{2}} - \\sqrt{11 - 6\\sqrt{2}}$ کدام است؟`,
+        options: [
+          `$6$`,
+          `$2\\sqrt{2}$`,
+          `$3\\sqrt{2}$`,
+          `$6 - 2\\sqrt{2}$`
+        ],
+        correctIndex: 1,
+        solution: `داریم $11 \\pm 6\\sqrt{2} = (3 \\pm \\sqrt{2})^2$. چون $3 > \\sqrt{2}$ است، حاصل برابر $(3 + \\sqrt{2}) - (3 - \\sqrt{2}) = 2\\sqrt{2}$ می‌شود.`
+      },
+      {
+        id: 20,
+        topicId: `compound`,
+        stem: `برای $a > 0$ و $a \\neq 1$، حاصل ساده‌شده عبارت $\\frac{a - 1}{a^{\\frac{1}{2}} - 1} - a^{\\frac{1}{2}}$ کدام است؟`,
+        options: [
+          `$0$`,
+          `$1$`,
+          `$\\sqrt{a}$`,
+          `$-1$`
+        ],
+        correctIndex: 1,
+        solution: `صورت کسر را با اتحاد مزدوج می‌نویسیم: $a - 1 = (a^{\\frac{1}{2}} - 1)(a^{\\frac{1}{2}} + 1)$. با ساده‌کردن مخرج، عبارت برابر $(a^{\\frac{1}{2}} + 1) - a^{\\frac{1}{2}} = 1$ می‌شود.`
+      }
+    ];
+
+    const PERSIAN_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    let appState = {
+      phase: `register`,
+      attemptNumber: 1,
+      studentName: ``,
+      studentCode: ``,
+      nameLocked: false,
+      startTimeMs: null,
+      endTimeMs: null,
+      currentIndex: 0,
+      optionOrders: {},
+      answers: {},
+      tabSwitches: 0,
+      copyAttempts: 0,
+      reviewFilter: `all`
+    };
+
+    let timerInterval = null;
+    let topicChartInstance = null;
+
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    function formatDurationMMSS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      const mm = mins < 10 ? `0${mins}` : `${mins}`;
+      const ss = secs < 10 ? `0${secs}` : `${secs}`;
+      return `${mm}:${ss}`;
+    }
+
+    function formatDurationPersian(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      if (mins === 0) return `${toPersianDigits(secs)} ثانیه`;
+      return `${toPersianDigits(mins)} دقیقه و ${toPersianDigits(secs)} ثانیه`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildOptionOrders() {
+      const orders = {};
+      for (let i = 0; i < QUESTION_BANK.length; i++) {
+        orders[QUESTION_BANK[i].id] = shuffleArray([0, 1, 2, 3]);
+      }
+      return orders;
+    }
+
+    function renderMathIn(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === `function`) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host persistence warnings
+        }
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      timerInterval = setInterval(updateTimerUI, 1000);
+    }
+
+    function updateTimerUI() {
+      const timerEl = document.getElementById(`timer-display`);
+      if (!timerEl || !appState.startTimeMs) return;
+      const endPoint = appState.endTimeMs ? appState.endTimeMs : Date.now();
+      timerEl.textContent = formatDurationMMSS(endPoint - appState.startTimeMs);
+    }
+
+    function updateHeaderStatus() {
+      const strip = document.getElementById(`header-status-strip`);
+      const nameText = document.getElementById(`locked-name-text`);
+      const cheatChip = document.getElementById(`cheat-chip`);
+      const cheatText = document.getElementById(`cheat-count-text`);
+
+      if (!strip || !nameText) return;
+      if (appState.phase === `register`) {
+        strip.classList.add(`hidden`);
+        return;
+      }
+      strip.classList.remove(`hidden`);
+      const codePart = appState.studentCode ? ` (${appState.studentCode})` : ``;
+      nameText.textContent = `نام قفل‌شده: ${appState.studentName}${codePart}`;
+
+      if (cheatChip && cheatText) {
+        if (appState.tabSwitches > 0) {
+          cheatChip.classList.remove(`hidden`);
+          cheatChip.classList.add(`status-chip--warn`);
+          cheatText.textContent = `خروج از صفحه: ${toPersianDigits(appState.tabSwitches)} بار`;
+        } else {
+          cheatChip.classList.add(`hidden`);
+        }
+      }
+    }
+
+    function switchView(phase) {
+      const vReg = document.getElementById(`view-register`);
+      const vExam = document.getElementById(`view-exam`);
+      const vRep = document.getElementById(`view-report`);
+      if (vReg) vReg.classList.toggle(`hidden`, phase !== `register`);
+      if (vExam) vExam.classList.toggle(`hidden`, phase !== `exam`);
+      if (vRep) vRep.classList.toggle(`hidden`, phase !== `report`);
+      updateHeaderStatus();
+    }
+
+    function renderNavigator() {
+      const gridEl = document.getElementById(`q-grid`);
+      const countEl = document.getElementById(`answered-count-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (!gridEl) return;
+
+      let answeredCount = 0;
+      let html = ``;
+      for (let i = 0; i < QUESTION_BANK.length; i++) {
+        const q = QUESTION_BANK[i];
+        const hasAns = typeof appState.answers[q.id] === `number`;
+        if (hasAns) answeredCount++;
+        const classes = [`q-pill`];
+        if (hasAns) classes.push(`is-answered`);
+        if (i === appState.currentIndex) classes.push(`is-current`);
+        html += `<button type="button" class="${classes.join(` `)}" onclick="jumpToQuestion(${i})" aria-label="سوال ${toPersianDigits(i + 1)}">${toPersianDigits(i + 1)}</button>`;
+      }
+      gridEl.innerHTML = html;
+
+      if (countEl) {
+        countEl.textContent = `${toPersianDigits(answeredCount)} از ${toPersianDigits(QUESTION_BANK.length)} پاسخ داده شده`;
+      }
+      if (fillEl) {
+        const pct = (answeredCount / QUESTION_BANK.length) * 100;
+        fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = QUESTION_BANK[appState.currentIndex];
+      if (!q) return;
+
+      const numBadge = document.getElementById(`q-number-badge`);
+      const counterLabel = document.getElementById(`q-counter-label`);
+      const topicTag = document.getElementById(`q-topic-tag`);
+      const stemEl = document.getElementById(`q-stem`);
+      const optionsEl = document.getElementById(`q-options`);
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+      const btnClear = document.getElementById(`btn-clear`);
+
+      const topicObj = TOPICS.find(function(t) { return t.id === q.topicId; });
+      if (numBadge) numBadge.textContent = toPersianDigits(appState.currentIndex + 1);
+      if (counterLabel) counterLabel.textContent = `سوال ${toPersianDigits(appState.currentIndex + 1)} از ${toPersianDigits(QUESTION_BANK.length)}`;
+      if (topicTag) topicTag.textContent = topicObj ? topicObj.title : ``;
+
+      if (stemEl) stemEl.innerHTML = q.stem;
+
+      const order = appState.optionOrders[q.id] || [0, 1, 2, 3];
+      const selectedOriginalIdx = appState.answers[q.id];
+
+      if (optionsEl) {
+        let optsHtml = ``;
+        for (let displayIdx = 0; displayIdx < order.length; displayIdx++) {
+          const origIdx = order[displayIdx];
+          const isSelected = selectedOriginalIdx === origIdx;
+          optsHtml += `
+            <button type="button" class="option-btn ${isSelected ? `is-selected` : ``}" role="radio" aria-checked="${isSelected ? `true` : `false`}" onclick="selectAnswer(${q.id}, ${origIdx})">
+              <span class="option-letter">${PERSIAN_LETTERS[displayIdx]}</span>
+              <span class="option-content">${q.options[origIdx]}</span>
+            </button>
+          `;
+        }
+        optionsEl.innerHTML = optsHtml;
+      }
+
+      if (btnPrev) btnPrev.disabled = appState.currentIndex === 0;
+      if (btnNext) btnNext.disabled = appState.currentIndex === QUESTION_BANK.length - 1;
+      if (btnClear) btnClear.disabled = typeof selectedOriginalIdx !== `number`;
+
+      const confirmMsg = document.getElementById(`submit-confirm-msg`);
+      const finishBtn = document.getElementById(`btn-finish-exam`);
+      if (confirmMsg) confirmMsg.classList.add(`hidden`);
+      if (finishBtn) {
+        finishBtn.dataset.armed = `false`;
+        finishBtn.innerHTML = `<i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i><span>پایان آزمون و صدور کارنامه</span>`;
+      }
+
+      renderNavigator();
+      renderMathIn(document.getElementById(`exam-question-card`));
+      refreshIcons();
+    }
+
+    async function handleStartExam(event) {
+      if (event) event.preventDefault();
+      if (appState.nameLocked && appState.phase !== `register`) return;
+
+      const nameInput = document.getElementById(`student-name`);
+      const codeInput = document.getElementById(`student-code`);
+      const errBox = document.getElementById(`register-error`);
+
+      const rawName = nameInput ? nameInput.value.trim() : ``;
+      const rawCode = codeInput ? codeInput.value.trim() : ``;
+
+      if (rawName.length < 3) {
+        if (errBox) {
+          errBox.textContent = `لطفاً نام و نام خانوادگی خود را به صورت کامل (حداقل ۳ کاراکتر) وارد کنید تا نام شما قفل شود.`;
+          errBox.classList.remove(`hidden`);
+        }
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (errBox) errBox.classList.add(`hidden`);
+
+      appState.studentName = rawName;
+      appState.studentCode = rawCode;
+      appState.nameLocked = true;
+      appState.phase = `exam`;
+      appState.startTimeMs = Date.now();
+      appState.endTimeMs = null;
+      appState.currentIndex = 0;
+      appState.answers = {};
+      appState.optionOrders = buildOptionOrders();
+      appState.tabSwitches = 0;
+      appState.copyAttempts = 0;
+
+      await persistState();
+      switchView(`exam`);
+      startTimer();
+      renderCurrentQuestion();
+      refreshIcons();
+    }
+
+    async function selectAnswer(questionId, originalOptionIdx) {
+      if (appState.phase !== `exam`) return;
+      appState.answers[questionId] = originalOptionIdx;
+      await persistState();
+      renderCurrentQuestion();
+    }
+
+    async function clearCurrentAnswer() {
+      if (appState.phase !== `exam`) return;
+      const q = QUESTION_BANK[appState.currentIndex];
+      if (!q) return;
+      delete appState.answers[q.id];
+      await persistState();
+      renderCurrentQuestion();
+    }
+
+    async function jumpToQuestion(index) {
+      if (appState.phase !== `exam`) return;
+      if (index < 0 || index >= QUESTION_BANK.length) return;
+      appState.currentIndex = index;
+      await persistState();
+      renderCurrentQuestion();
+    }
+
+    function goPrevQuestion() {
+      if (appState.currentIndex > 0) jumpToQuestion(appState.currentIndex - 1);
+    }
+
+    function goNextQuestion() {
+      if (appState.currentIndex < QUESTION_BANK.length - 1) jumpToQuestion(appState.currentIndex + 1);
+    }
+
+    async function handleFinishExam(btn) {
+      if (appState.phase !== `exam` || !btn) return;
+      const msgEl = document.getElementById(`submit-confirm-msg`);
+      let answered = 0;
+      for (let i = 0; i < QUESTION_BANK.length; i++) {
+        if (typeof appState.answers[QUESTION_BANK[i].id] === `number`) answered++;
+      }
+      const blank = QUESTION_BANK.length - answered;
+
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تایید نهایی و قفل آزمون`;
+        if (msgEl) {
+          msgEl.textContent = `شما به ${toPersianDigits(answered)} سوال پاسخ داده‌اید (${toPersianDigits(blank)} سوال نزده). پس از تایید، پاسخ‌ها قفل می‌شوند. برای صدور کارنامه دوباره کلیک کنید.`;
+          msgEl.classList.remove(`hidden`);
+        }
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      appState.endTimeMs = Date.now();
+      appState.phase = `report`;
+      stopTimer();
+      await persistState();
+      renderReportCard();
+      switchView(`report`);
+      refreshIcons();
+    }
+
+    function computeResults() {
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+
+      const topicStats = TOPICS.map(function(t) {
+        return {
+          id: t.id,
+          title: t.title,
+          adviceWeak: t.adviceWeak,
+          total: 0,
+          correct: 0,
+          wrong: 0,
+          blank: 0,
+          percent: 0
+        };
+      });
+
+      for (let i = 0; i < QUESTION_BANK.length; i++) {
+        const q = QUESTION_BANK[i];
+        const chosen = appState.answers[q.id];
+        const tStat = topicStats.find(function(ts) { return ts.id === q.topicId; });
+        if (tStat) tStat.total++;
+
+        if (typeof chosen !== `number`) {
+          blank++;
+          if (tStat) tStat.blank++;
+        } else if (chosen === q.correctIndex) {
+          correct++;
+          if (tStat) tStat.correct++;
+        } else {
+          wrong++;
+          if (tStat) tStat.wrong++;
+        }
+      }
+
+      const rawScore = (correct * 3) - wrong;
+      const maxScore = QUESTION_BANK.length * 3;
+      const percent = (rawScore / maxScore) * 100;
+
+      for (let j = 0; j < topicStats.length; j++) {
+        const ts = topicStats[j];
+        const tMax = ts.total * 3;
+        const tRaw = (ts.correct * 3) - ts.wrong;
+        ts.percent = tMax > 0 ? Math.round(((tRaw / tMax) * 100) * 10) / 10 : 0;
+      }
+
+      const durationMs = (appState.endTimeMs && appState.startTimeMs)
+        ? Math.max(1000, appState.endTimeMs - appState.startTimeMs)
+        : 0;
+
+      return {
+        correct: correct,
+        wrong: wrong,
+        blank: blank,
+        rawScore: rawScore,
+        maxScore: maxScore,
+        percent: Math.round(percent * 10) / 10,
+        durationMs: durationMs,
+        topicStats: topicStats
+      };
+    }
+
+    function renderTopicChart(topicStats) {
+      const canvas = document.getElementById(`topic-chart`);
+      if (!canvas || typeof window.Chart !== `function`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cPositive = styles.getPropertyValue(`--positive`).trim();
+      const cWarning = styles.getPropertyValue(`--data-2`).trim();
+      const cError = styles.getPropertyValue(`--error`).trim();
+      const cInk = styles.getPropertyValue(`--on-surface`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      if (topicChartInstance) {
+        topicChartInstance.destroy();
+        topicChartInstance = null;
+      }
+
+      const labels = topicStats.map(function(ts, idx) {
+        return `مبحث ${toPersianDigits(idx + 1)}`;
+      });
+      const values = topicStats.map(function(ts) { return ts.percent; });
+      const colors = values.map(function(v) {
+        if (v >= 70) return cPositive;
+        if (v >= 35) return cWarning;
+        return cError;
+      });
+
+      topicChartInstance = new window.Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `درصد خالص مبحث`,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 4,
+            barThickness: 28
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: `y`,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: function(items) {
+                  if (!items || !items.length) return ``;
+                  const idx = items[0].dataIndex;
+                  return topicStats[idx] ? topicStats[idx].title : ``;
+                },
+                label: function(ctx) {
+                  return `درصد خالص: ${ctx.parsed.x}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: -35,
+              max: 100,
+              grid: { color: cGrid },
+              ticks: {
+                color: cInk,
+                callback: function(val) { return `${val}%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { family: `Vazirmatn`, weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById(`review-list`);
+      if (!listEl) return;
+
+      let html = ``;
+      for (let i = 0; i < QUESTION_BANK.length; i++) {
+        const q = QUESTION_BANK[i];
+        const chosen = appState.answers[q.id];
+        const isBlank = typeof chosen !== `number`;
+        const isCorrect = !isBlank && chosen === q.correctIndex;
+        const statusKey = isBlank ? `blank` : (isCorrect ? `correct` : `wrong`);
+
+        if (appState.reviewFilter !== `all` && appState.reviewFilter !== statusKey) {
+          continue;
+        }
+
+        const statusLabel = isBlank ? `نزده (۰ امتیاز)` : (isCorrect ? `درست (+۳ امتیاز)` : `غلط (-۱ امتیاز)`);
+        const topicObj = TOPICS.find(function(t) { return t.id === q.topicId; });
+        const order = appState.optionOrders[q.id] || [0, 1, 2, 3];
+
+        let optsHtml = ``;
+        for (let dIdx = 0; dIdx < order.length; dIdx++) {
+          const origIdx = order[dIdx];
+          const isTrueOpt = origIdx === q.correctIndex;
+          const isChosenOpt = origIdx === chosen;
+          let cls = `review-opt`;
+          let tag = ``;
+          if (isTrueOpt) {
+            cls += ` review-opt--correct`;
+            tag = isChosenOpt ? `پاسخ درست شما` : `پاسخ صحیح`;
+          } else if (isChosenOpt) {
+            cls += ` review-opt--wrong`;
+            tag = `انتخاب اشتباه شما`;
+          }
+          optsHtml += `
+            <div class="${cls}">
+              <span><strong>${PERSIAN_LETTERS[dIdx]})</strong> ${q.options[origIdx]}</span>
+              ${tag ? `<span>${tag}</span>` : ``}
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="review-item review-item--${statusKey}">
+            <div class="question-header" style="margin-bottom: 0;">
+              <div class="q-index-badge">
+                <span class="q-num-box">${toPersianDigits(i + 1)}</span>
+                <span>${topicObj ? topicObj.title : ``}</span>
+              </div>
+              <span class="sw-badge ${isCorrect ? `sw-badge--strong` : (isBlank ? `sw-badge--mid` : `sw-badge--weak`)}">${statusLabel}</span>
+            </div>
+            <div class="question-stem" style="margin-bottom: 0;">${q.stem}</div>
+            <div class="review-answers-col">${optsHtml}</div>
+            <div class="solution-box">
+              <strong>راه‌حل تشریحی استاد:</strong> ${q.solution}
+            </div>
+          </article>
+        `;
+      }
+
+      if (!html) {
+        html = `<div class="aside-box">موردی در این فیلتر یافت نشد.</div>`;
+      }
+
+      listEl.innerHTML = html;
+      renderMathIn(listEl);
+    }
+
+    function setReviewFilter(filterKey, btnEl) {
+      appState.reviewFilter = filterKey;
+      const buttons = document.querySelectorAll(`.filter-chip`);
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove(`is-active`);
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderReviewList();
+    }
+
+    function renderReportCard() {
+      const res = computeResults();
+
+      const idEl = document.getElementById(`report-student-identity`);
+      const timeMetaEl = document.getElementById(`report-timestamp-meta`);
+      const kpiPct = document.getElementById(`kpi-percent`);
+      const kpiRaw = document.getElementById(`kpi-raw-score`);
+      const kpiCor = document.getElementById(`kpi-correct`);
+      const kpiWrg = document.getElementById(`kpi-wrong`);
+      const kpiBlk = document.getElementById(`kpi-blank`);
+      const kpiDur = document.getElementById(`kpi-duration`);
+      const kpiInt = document.getElementById(`kpi-integrity-sub`);
+      const swEl = document.getElementById(`sw-list`);
+
+      if (idEl) {
+        const codeTxt = appState.studentCode ? ` · کد/کلاس: ${appState.studentCode}` : ``;
+        idEl.textContent = `دانش‌آموز: ${appState.studentName}${codeTxt} (نوبت ${toPersianDigits(appState.attemptNumber)})`;
+      }
+      if (timeMetaEl && appState.endTimeMs) {
+        const d = new Date(appState.endTimeMs);
+        timeMetaEl.textContent = `زمان ثبت نهایی: ${d.toLocaleTimeString(`fa-IR`)} · ${d.toLocaleDateString(`fa-IR`)}`;
+      }
+      if (kpiPct) {
+        kpiPct.innerHTML = `<bdi dir="ltr">${res.percent}%</bdi>`;
+        kpiPct.classList.remove(`kpi-value--positive`, `kpi-value--error`, `kpi-value--secondary`);
+        if (res.percent >= 70) kpiPct.classList.add(`kpi-value--positive`);
+        else if (res.percent < 40) kpiPct.classList.add(`kpi-value--error`);
+        else kpiPct.classList.add(`kpi-value--secondary`);
+      }
+      if (kpiRaw) kpiRaw.textContent = `امتیاز خالص: ${toPersianDigits(res.rawScore)} از ${toPersianDigits(res.maxScore)}`;
+      if (kpiCor) kpiCor.textContent = toPersianDigits(res.correct);
+      if (kpiWrg) kpiWrg.textContent = toPersianDigits(res.wrong);
+      if (kpiBlk) kpiBlk.textContent = toPersianDigits(res.blank);
+      if (kpiDur) kpiDur.textContent = formatDurationPersian(res.durationMs);
+      if (kpiInt) {
+        kpiInt.textContent = appState.tabSwitches === 0
+          ? `امنیت آزمون: بدون خروج از صفحه`
+          : `هشدار امنیت: ${toPersianDigits(appState.tabSwitches)} بار خروج از صفحه`;
+      }
+
+      if (swEl) {
+        let swHtml = ``;
+        for (let i = 0; i < res.topicStats.length; i++) {
+          const ts = res.topicStats[i];
+          let badgeCls = `sw-badge--mid`;
+          let badgeLabel = `متوسط (نیاز به تثبیت)`;
+          let adviceText = `پاسخ‌ها: ${toPersianDigits(ts.correct)} درست، ${toPersianDigits(ts.wrong)} غلط، ${toPersianDigits(ts.blank)} نزده. برای تسلط کامل، تست‌های غلط یا نزده این بخش را مرور کنید.`;
+
+          if (ts.percent >= 70) {
+            badgeCls = `sw-badge--strong`;
+            badgeLabel = `نقطه قوت`;
+            adviceText = `تسلط عالی (${toPersianDigits(ts.correct)} از ${toPersianDigits(ts.total)} درست). آمادگی کامل در این مبحث دارید.`;
+          } else if (ts.percent < 35) {
+            badgeCls = `sw-badge--weak`;
+            badgeLabel = `نقطه ضعف`;
+            adviceText = ts.adviceWeak;
+          }
+
+          swHtml += `
+            <div class="sw-item">
+              <div class="sw-item-head">
+                <span>${ts.title} (<bdi dir="ltr">${ts.percent}%</bdi>)</span>
+                <span class="sw-badge ${badgeCls}">${badgeLabel}</span>
+              </div>
+              <p class="sw-advice">${adviceText}</p>
+            </div>
+          `;
+        }
+        swEl.innerHTML = swHtml;
+        renderMathIn(swEl);
+      }
+
+      renderTopicChart(res.topicStats);
+      renderReviewList();
+    }
+
+    function exportReportCSV() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.triggerFileDownload !== `function`) return;
+      const res = computeResults();
+      const lines = [
+        [`نام دانش‌آموز`, `کد/کلاس`, `درصد با نمره منفی`, `درست`, `غلط`, `نزده`, `مدت زمان`, `خروج از صفحه`, `طراحی و تالیف`].join(`,`),
+        [
+          `"${appState.studentName}"`,
+          `"${appState.studentCode || `-`}"`,
+          `${res.percent}%`,
+          res.correct,
+          res.wrong,
+          res.blank,
+          `"${formatDurationMMSS(res.durationMs)}"`,
+          appState.tabSwitches,
+          `"استاد شهرام مرادی"`
+        ].join(`,`)
+      ];
+      window.notebookAppApi.triggerFileDownload({
+        content: `\uFEFF` + lines.join(`\n`),
+        contentType: `text/csv`,
+        encoding: `UTF-8`,
+        filename: `karnameh_${appState.studentName.replace(/\s+/g, `_`)}.csv`
+      });
+    }
+
+    async function handleResetExam(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `کلیک مجدد برای ثبت نوبت جدید`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState = {
+        phase: `register`,
+        attemptNumber: appState.attemptNumber + 1,
+        studentName: ``,
+        studentCode: ``,
+        nameLocked: false,
+        startTimeMs: null,
+        endTimeMs: null,
+        currentIndex: 0,
+        optionOrders: {},
+        answers: {},
+        tabSwitches: 0,
+        copyAttempts: 0,
+        reviewFilter: `all`
+      };
+      const nameInput = document.getElementById(`student-name`);
+      const codeInput = document.getElementById(`student-code`);
+      if (nameInput) nameInput.value = ``;
+      if (codeInput) codeInput.value = ``;
+      await persistState();
+      switchView(`register`);
+      refreshIcons();
+    }
+
+    function setupAntiCheatListeners() {
+      const protectedEl = document.getElementById(`exam-question-card`);
+      const bannerEl = document.getElementById(`anti-cheat-banner`);
+
+      function flagCopyAttempt(e) {
+        if (appState.phase !== `exam`) return;
+        e.preventDefault();
+        appState.copyAttempts++;
+        if (bannerEl) {
+          bannerEl.textContent = `امکان کپی یا باز کردن منوی راست در محیط آزمون غیرفعال است.`;
+          bannerEl.classList.remove(`hidden`);
+        }
+        persistState();
+      }
+
+      if (protectedEl) {
+        protectedEl.addEventListener(`copy`, flagCopyAttempt);
+        protectedEl.addEventListener(`cut`, flagCopyAttempt);
+        protectedEl.addEventListener(`contextmenu`, flagCopyAttempt);
+      }
+
+      document.addEventListener(`visibilitychange`, function() {
+        if (appState.phase === `exam` && document.hidden) {
+          appState.tabSwitches++;
+          updateHeaderStatus();
+          if (bannerEl) {
+            bannerEl.textContent = `توجه: خروج از صفحه آزمون ثبت شد (${toPersianDigits(appState.tabSwitches)} بار) و در کارنامه نهایی درج می‌شود.`;
+            bannerEl.classList.remove(`hidden`);
+          }
+          persistState();
+        }
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function() {
+      setupAntiCheatListeners();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.phase) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {
+          // Proceed with fresh state
+        }
+      }
+
+      renderMathIn(document.body);
+      switchView(appState.phase);
+
+      if (appState.phase === `exam`) {
+        startTimer();
+        renderCurrentQuestion();
+      } else if (appState.phase === `report`) {
+        updateTimerUI();
+        renderReportCard();
+      }
+
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
